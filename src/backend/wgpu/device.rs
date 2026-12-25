@@ -39,6 +39,7 @@ impl GpuDevice {
                 power_preference: PowerPreference::HighPerformance,
                 compatible_surface: None,
                 force_fallback_adapter: false,
+                apply_limit_buckets: false,
             })
             .await
             .ok()?;
@@ -197,7 +198,7 @@ impl GpuDevice {
         });
 
         {
-            let data = slice.get_mapped_range();
+            let data = slice.get_mapped_range().expect("staging buffer is mapped");
             let src: &[T] = bytemuck::cast_slice(&data);
             output.copy_from_slice(&src[..output.len()]);
         }
@@ -219,7 +220,7 @@ impl GpuDevice {
         });
 
         {
-            let data = slice.get_mapped_range();
+            let data = slice.get_mapped_range().expect("staging buffer is mapped");
             let src: &[T] = bytemuck::cast_slice(&data);
             output.copy_from_slice(src);
         }
