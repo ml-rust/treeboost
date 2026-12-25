@@ -899,9 +899,9 @@ mod tests {
 
         // Verify bins are in valid range
         for row in 0..3 {
-            for feat in 0..2 {
+            for (feat, info) in state.feature_info.iter().enumerate().take(2) {
                 let bin = test_dataset.get_bin(row, feat);
-                assert!(bin < state.feature_info[feat].num_bins);
+                assert!(bin < info.num_bins);
             }
         }
     }

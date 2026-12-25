@@ -160,10 +160,10 @@ impl YeoJohnsonTransform {
         let num_rows = data.len() / num_features;
 
         for row in 0..num_rows {
-            for col in 0..num_features {
+            for (col, &lambda) in self.lambdas.iter().enumerate().take(num_features) {
                 let idx = row * num_features + col;
                 if !data[idx].is_nan() {
-                    data[idx] = yeo_johnson_transform(data[idx], self.lambdas[col]);
+                    data[idx] = yeo_johnson_transform(data[idx], lambda);
                 }
             }
         }
@@ -190,10 +190,10 @@ impl YeoJohnsonTransform {
         let num_rows = data.len() / num_features;
 
         for row in 0..num_rows {
-            for col in 0..num_features {
+            for (col, &lambda) in self.lambdas.iter().enumerate().take(num_features) {
                 let idx = row * num_features + col;
                 if !data[idx].is_nan() {
-                    data[idx] = yeo_johnson_inverse(data[idx], self.lambdas[col]);
+                    data[idx] = yeo_johnson_inverse(data[idx], lambda);
                 }
             }
         }

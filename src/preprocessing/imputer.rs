@@ -176,10 +176,10 @@ impl SimpleImputer {
         let num_rows = data.len() / num_features;
 
         for row in 0..num_rows {
-            for col in 0..num_features {
+            for (col, &fill_value) in self.fill_values.iter().enumerate().take(num_features) {
                 let idx = row * num_features + col;
                 if data[idx].is_nan() {
-                    data[idx] = self.fill_values[col];
+                    data[idx] = fill_value;
                 }
             }
         }

@@ -414,7 +414,7 @@ impl OutlierDetector {
         let mut outlier_count = 0;
 
         for row in 0..num_rows {
-            for feat in 0..num_features {
+            for (feat, bounds) in self.bounds.iter().enumerate().take(num_features) {
                 let idx = row * num_features + feat;
                 let value = data[idx];
 
@@ -422,7 +422,6 @@ impl OutlierDetector {
                     continue;
                 }
 
-                let bounds = &self.bounds[feat];
                 if value < bounds.lower {
                     data[idx] = bounds.lower;
                     outlier_count += 1;
