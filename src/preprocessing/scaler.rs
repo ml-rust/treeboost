@@ -1091,9 +1091,9 @@ impl Scaler for RobustScaler {
             }
 
             // Get approximate quantiles from T-Digest
-            let q1 = digest.estimate_quantile(0.25) as f32;
-            let median = digest.estimate_quantile(0.50) as f32;
-            let q3 = digest.estimate_quantile(0.75) as f32;
+            let q1 = digest.estimate_quantile(0.25).unwrap_or(0.0) as f32;
+            let median = digest.estimate_quantile(0.50).unwrap_or(0.0) as f32;
+            let q3 = digest.estimate_quantile(0.75).unwrap_or(0.0) as f32;
 
             self.medians[feat] = median;
 

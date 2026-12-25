@@ -69,7 +69,9 @@ impl QuantileBinner {
         let mut boundaries = Vec::with_capacity(self.num_bins - 1);
         for i in 1..self.num_bins {
             let q = i as f64 / self.num_bins as f64;
-            let value = digest.estimate_quantile(q);
+            let Some(value) = digest.estimate_quantile(q) else {
+                continue;
+            };
 
             // Avoid duplicate boundaries
             if boundaries.is_empty() || value > *boundaries.last().unwrap() {
