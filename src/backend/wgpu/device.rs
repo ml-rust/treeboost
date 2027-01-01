@@ -70,6 +70,7 @@ impl GpuDevice {
                 memory_hints: wgpu::MemoryHints::Performance,
                 trace: wgpu::Trace::Off,
                 experimental_features: wgpu::ExperimentalFeatures::default(),
+                default_queue: wgpu::QueueDescriptor { label: None },
             })
             .await
         {
@@ -158,7 +159,7 @@ impl GpuDevice {
         let submission = self.queue.submit(std::iter::once(encoder.finish()));
         // wgpu 27: PollType::Wait with submission_index
         let _ = self.device.poll(wgpu::PollType::Wait {
-            submission_index: Some(submission),
+            submission_index: submission,
             timeout: Some(Duration::from_secs(60)),
         });
     }
@@ -168,14 +169,14 @@ impl GpuDevice {
     /// Returns a submission index that can be used with `wait_for_submission`.
     /// Use this for double-buffering: submit work for the next batch while
     /// the current batch is still processing.
-    pub fn submit_async(&self, encoder: CommandEncoder) -> wgpu::SubmissionIndex {
+    pub fn submit_async(&self, encoder: CommandEncoder) -> Option<wgpu::SubmissionIndex> {
         self.queue.submit(std::iter::once(encoder.finish()))
     }
 
     /// Wait for a specific submission to complete.
-    pub fn wait_for_submission(&self, submission: wgpu::SubmissionIndex) {
+    pub fn wait_for_submission(&self, submission: Option<wgpu::SubmissionIndex>) {
         let _ = self.device.poll(wgpu::PollType::Wait {
-            submission_index: Some(submission),
+            submission_index: submission,
             timeout: Some(Duration::from_secs(60)),
         });
     }
